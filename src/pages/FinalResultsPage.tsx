@@ -90,6 +90,20 @@ export const FinalResultsPage: React.FC<FinalResultsPageProps> = ({
     };
   }, [gameId, ensureGameLoaded, finishData, finishCurrentGame, navigate]);
 
+  // Tell BGameWorld a game was finished (once per game), so it counts in the
+  // admin totals. Harmless if the shared script isn't loaded.
+  useEffect(() => {
+    if (isInitializing || !gameId) return;
+    const key = `bgw-finished:${gameId}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      /* storage unavailable: the server ignores a duplicate within 2 minutes */
+    }
+    window.dispatchEvent(new CustomEvent('bgw:finished', { detail: { game: 'timeguess' } }));
+  }, [isInitializing, gameId]);
+
   const handlePlayAgain = () => {
     clearGame();
     navigate('/decade-sort');
