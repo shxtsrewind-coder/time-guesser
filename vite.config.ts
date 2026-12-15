@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+      base: '/play/when-and-where/', // served at bgameworld.com/play/when-and-where/ (see worker.js)
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

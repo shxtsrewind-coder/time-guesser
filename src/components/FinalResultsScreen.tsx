@@ -55,7 +55,7 @@ export const FinalResultsScreen: React.FC<FinalResultsScreenProps> = ({
   const handleShare = async () => {
     const streakPart = mode === 'daily' && streakData.currentStreak > 0 ? ` · 🔥 ${streakData.currentStreak}-Day Streak` : '';
     const rankPart = rank && players ? ` (Rank #${rank}/${players} Daily)` : '';
-    const shareText = `When & Where ${mode === 'daily' ? 'Daily ' : ''}${total_score.toLocaleString()}/${validMaxScore.toLocaleString()}${streakPart}${rankPart}\nPlay at ${window.location.origin}`;
+    const shareText = `When & Where ${mode === 'daily' ? 'Daily ' : ''}${total_score.toLocaleString()}/${validMaxScore.toLocaleString()}${streakPart}${rankPart}\nPlay at https://bgameworld.com/play/when-and-where/`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try {
